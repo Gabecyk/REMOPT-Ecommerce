@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { after, before, test } from 'node:test';
 import request from 'supertest';
 
@@ -102,6 +103,60 @@ test('recusa a compra sem estoque e não altera os dados', async () => {
 
   await product.reload();
   assert.equal(product.stock, 2);
+  assert.equal(await Purchase.count(), purchaseCountBefore);
+  assert.equal(await PurchaseItem.count(), purchaseItemCountBefore);
+});
+
+test('recusa compras com dados inválidos sem alterar os dados', async () => {
+  const product = await Product.create({
+    name: 'Produto para teste de dados inválidos',
+    description: 'Produto criado exclusivamente pelo teste.',
+    priceCents: 750,
+    stock: 5,
+  });
+
+  const purchaseCountBefore = await Purchase.count();
+  const purchaseItemCountBefore = await PurchaseItem.count();
+
+  const invalidRequests = [
+    {
+      body: { items: [] },
+      status: 400,
+      code: 'INVALID_ITEMS',
+    },
+    {
+      body: { items: [{ productId: product.id, quantity: 0 }] },
+      status: 400,
+      code: 'INVALID_ITEM',
+    },
+    {
+      body: { items: [{ productId: product.id, quantity: -1 }] },
+      status: 400,
+      code: 'INVALID_ITEM',
+    },
+    {
+      body: { items: [{ productId: 'nao-e-um-uuid', quantity: 1 }] },
+      status: 400,
+      code: 'INVALID_ITEM',
+    },
+    {
+      body: { items: [{ productId: randomUUID(), quantity: 1 }] },
+      status: 404,
+      code: 'PRODUCT_NOT_FOUND',
+    },
+  ];
+
+  for (const invalidRequest of invalidRequests) {
+    const response = await request(app)
+      .post('/api/purchases')
+      .send(invalidRequest.body);
+
+    assert.equal(response.status, invalidRequest.status);
+    assert.equal(response.body.error.code, invalidRequest.code);
+  }
+
+  await product.reload();
+  assert.equal(product.stock, 5);
   assert.equal(await Purchase.count(), purchaseCountBefore);
   assert.equal(await PurchaseItem.count(), purchaseItemCountBefore);
 });

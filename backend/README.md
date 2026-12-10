@@ -34,7 +34,7 @@ Para executar os testes de integração:
 npm run test:purchases
 ```
 
-Os testes verificam uma compra bem-sucedida com redução do estoque e uma compra recusada por estoque insuficiente, confirmando que estoque e registros da compra permanecem inalterados.
+Os testes verificam uma compra bem-sucedida com redução do estoque, uma compra recusada por estoque insuficiente e requisições com dados inválidos. Nos casos recusados, também confirmam que estoque e registros de compra permanecem inalterados.
 
 ## Rotas
 
