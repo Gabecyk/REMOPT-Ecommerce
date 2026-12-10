@@ -76,3 +76,32 @@ test('registra uma compra e diminui o estoque do produto', async () => {
   });
   assert.equal(savedItems.length, 1);
 });
+
+test('recusa a compra sem estoque e não altera os dados', async () => {
+  const product = await Product.create({
+    name: 'Produto para teste de estoque insuficiente',
+    description: 'Produto criado exclusivamente pelo teste.',
+    priceCents: 500,
+    stock: 2,
+  });
+
+  const purchaseCountBefore = await Purchase.count();
+  const purchaseItemCountBefore = await PurchaseItem.count();
+
+  const response = await request(app)
+    .post('/api/purchases')
+    .send({
+      items: [{ productId: product.id, quantity: 3 }],
+    });
+
+  assert.equal(response.status, 409);
+  assert.equal(response.body.error.code, 'INSUFFICIENT_STOCK');
+  assert.equal(response.body.error.details.productId, product.id);
+  assert.equal(response.body.error.details.requested, 3);
+  assert.equal(response.body.error.details.available, 2);
+
+  await product.reload();
+  assert.equal(product.stock, 2);
+  assert.equal(await Purchase.count(), purchaseCountBefore);
+  assert.equal(await PurchaseItem.count(), purchaseItemCountBefore);
+});

@@ -28,13 +28,13 @@ Na inicialização, o Sequelize cria as tabelas e inclui dez produtos de exemplo
 
 Crie no PostgreSQL um banco separado chamado `ecommerce_test` e configure a variável `TEST_DATABASE_URL` no arquivo `.env`. O teste de integração recria as tabelas desse banco; nunca aponte essa variável para o banco usado pela aplicação.
 
-Para executar o primeiro teste automatizado:
+Para executar os testes de integração:
 
 ```sh
-npm run test:purchase-success
+npm run test:purchases
 ```
 
-Esse teste faz uma compra pela API e verifica a resposta, o registro da compra e a redução do estoque.
+Os testes verificam uma compra bem-sucedida com redução do estoque e uma compra recusada por estoque insuficiente, confirmando que estoque e registros da compra permanecem inalterados.
 
 ## Rotas
 
