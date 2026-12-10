@@ -24,6 +24,18 @@ API REST em Node.js, TypeScript, Express e Sequelize, com PostgreSQL.
 
 Na inicialização, o Sequelize cria as tabelas e inclui dez produtos de exemplo quando o catálogo está vazio. A API fica disponível em `http://localhost:4000`.
 
+## Testes
+
+Crie no PostgreSQL um banco separado chamado `ecommerce_test` e configure a variável `TEST_DATABASE_URL` no arquivo `.env`. O teste de integração recria as tabelas desse banco; nunca aponte essa variável para o banco usado pela aplicação.
+
+Para executar o primeiro teste automatizado:
+
+```sh
+npm run test:purchase-success
+```
+
+Esse teste faz uma compra pela API e verifica a resposta, o registro da compra e a redução do estoque.
+
 ## Rotas
 
 | Método | Caminho | Entrada | Resposta |
