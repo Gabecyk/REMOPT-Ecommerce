@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  background: #f5f7f3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 86% 4%, rgba(232, 242, 236, 0.76), transparent 28rem),
+    #f5f7f3;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: #174d34;
+  background: #d7eadc;
+}

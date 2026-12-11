@@ -26,7 +26,7 @@ Na inicialização, o Sequelize cria as tabelas e inclui dez produtos de exemplo
 
 ## Executar com Docker
 
-Na raiz do repositório, execute `docker compose up --build`. O Compose inicia PostgreSQL e backend; a API responde em `http://localhost:4000` e o health check em `http://localhost:4000/health`. O frontend ainda não foi adicionado. O banco cria as tabelas e carrega os produtos de exemplo automaticamente na primeira inicialização da aplicação.
+Na raiz do repositório, execute `docker compose up --build`. O Compose inicia PostgreSQL, backend e frontend. A API responde em `http://localhost:4000`, o health check em `http://localhost:4000/health` e a tela em `http://localhost:3000`. O banco cria as tabelas e carrega os produtos de exemplo automaticamente na primeira inicialização da aplicação.
 
 ## Testes
 
